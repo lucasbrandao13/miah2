@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070308" />
+    <meta
+      name="description"
+      content="Uma surpresa feita com carinho, especialmente para você."
+    />
+    <title>Um coração para Miah</title>
+
+    <style>
+      :root {
+        --ink: #fff8fb;
+        --pink: #ff8fb7;
+        --night: #070308;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--night);
+      }
+
+      body {
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .love-page {
+        position: relative;
+        display: grid;
+        min-height: 100svh;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(108, 21, 56, 0.2), transparent 38%),
+          linear-gradient(145deg, #030203 0%, #0d0509 48%, #050204 100%);
+      }
+
+      .ambient-glow {
+        position: fixed;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        width: min(92vw, 720px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(210, 41, 96, 0.09);
+        filter: blur(76px);
+        transform: translate(-50%, -50%);
+        animation: breathe 4.6s ease-in-out infinite;
+      }
+
+      .stars {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .stars span {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffd5e4;
+        box-shadow: 0 0 10px rgba(255, 143, 183, 0.9);
+        opacity: 0.24;
+        animation: twinkle var(--duration) ease-in-out infinite;
+        animation-delay: var(--delay);
+      }
+
+      .intro,
+      .heart-scene {
+        grid-area: 1 / 1;
+      }
+
+      .intro {
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        padding: 32px 24px;
+        text-align: center;
+        transition:
+          opacity 700ms ease,
+          visibility 700ms ease,
+          transform 700ms ease;
+      }
+
+      .is-open .intro {
+        visibility: hidden;
+        opacity: 0;
+        transform: scale(1.07);
+        pointer-events: none;
+      }
+
+      .tiny-heart {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 28px;
+        place-items: center;
+        border: 1px solid rgba(255, 159, 193, 0.28);
+        border-radius: 50%;
+        color: var(--pink);
+        background: rgba(255, 143, 183, 0.06);
+        box-shadow:
+          0 0 36px rgba(255, 71, 126, 0.15),
+          inset 0 0 24px rgba(255, 143, 183, 0.05);
+        font-size: 22px;
+        animation: heartbeat 1.9s ease-in-out infinite;
+      }
+
+      .intro p {
+        margin: 0 0 15px;
+        color: rgba(255, 221, 233, 0.63);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+        font-style: italic;
+        letter-spacing: 0.04em;
+      }
+
+      .intro h1 {
+        max-width: 630px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.4rem, 10vw, 5.8rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      .intro button {
+        display: flex;
+        align-items: center;
+        min-width: 150px;
+        margin-top: 0;
+        padding: 16px 28px;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid rgba(255, 191, 213, 0.55);
+        border-radius: 999px;
+        color: #2c0715;
+        background: linear-gradient(135deg, #ffd0e1, #ff8fb7);
+        box-shadow: 0 13px 44px rgba(255, 61, 124, 0.25);
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .intro button:hover,
+      .intro button:focus-visible {
+        box-shadow: 0 17px 52px rgba(255, 61, 124, 0.4);
+        outline: none;
+        transform: translateY(-2px);
+      }
+
+      .intro button:active {
+        transform: scale(0.97);
+      }
+
+      .intro small {
+        margin-top: 16px;
+        color: rgba(255, 240, 245, 0.35);
+        font-size: 0.69rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .heart-scene {
+        display: grid;
+        min-height: 100svh;
+        padding: max(18px, env(safe-area-inset-top)) 16px
+          max(18px, env(safe-area-inset-bottom));
+        place-items: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 800ms 250ms ease, visibility 800ms 250ms ease;
+      }
+
+      .is-open .heart-scene {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .heart-wrap {
+        position: relative;
+        display: grid;
+        width: min(95vw, 700px);
+        height: min(92svh, 760px);
+        place-items: center;
+      }
+
+      .heart-wrap canvas {
+        display: block;
+        width: 100%;
+        height: min(82svh, 700px);
+        filter: saturate(1.08);
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        12% {
+          transform: scale(1.12);
+        }
+        22% {
+          transform: scale(1);
+        }
+        34% {
+          transform: scale(1.08);
+        }
+        46% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: translate(-50%, -50%) scale(0.9);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.07);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.13;
+          transform: scale(0.75);
+        }
+        50% {
+          opacity: 0.55;
+          transform: scale(1.2);
+        }
+      }
+
+      @media (max-height: 660px) {
+        .heart-wrap canvas {
+          height: 82svh;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="love-page" id="lovePage">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+
+      <section class="intro" id="intro">
+        <button type="button" id="openButton">
+          <span>Clique aqui</span>
+        </button>
+      </section>
+
+      <section class="heart-scene" id="heartScene" aria-hidden="true">
+        <div class="heart-wrap">
+          <canvas
+            id="heartCanvas"
+            aria-label="Coração formado pelas palavras I love you"
+          ></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* ======================================================
+         PERSONALIZE AQUI, SE QUISER
+         Basta trocar somente os textos entre aspas.
+      ====================================================== */
+      const CONFIG = {
+        nomeDela: "Miah",
+        textoDoCoracao: "I love you",
+      };
+
+      document.title = `Um coração para ${CONFIG.nomeDela}`;
+
+      const page = document.getElementById("lovePage");
+      const intro = document.getElementById("intro");
+      const heartScene = document.getElementById("heartScene");
+      const canvas = document.getElementById("heartCanvas");
+      const context = canvas.getContext("2d");
+      const openButton = document.getElementById("openButton");
+
+      let animationFrame = 0;
+      let progress = 0;
+      let startTime = 0;
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+
+      const rings = [0.58, 0.66, 0.74, 0.82, 0.9, 0.98];
+      const pointsPerRing = 120;
+      const heartPoints = [];
+
+      rings.forEach((ring) => {
+        for (let i = 0; i < pointsPerRing; i += 1) {
+          const angle = (i * Math.PI * 2) / pointsPerRing;
+          const x = 16 * Math.sin(angle) ** 3;
+          const y =
+            13 * Math.cos(angle) -
+            5 * Math.cos(2 * angle) -
+            2 * Math.cos(3 * angle) -
+            Math.cos(4 * angle);
+
+          heartPoints.push({ x, y, ring });
+        }
+      });
+
+      function addStars() {
+        const stars = document.getElementById("stars");
+
+        for (let i = 0; i < 22; i += 1) {
+          const star = document.createElement("span");
+          const size = 2 + (i % 3);
+
+          star.style.left = `${(i * 47) % 97}%`;
+          star.style.top = `${(i * 71) % 91}%`;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.setProperty("--duration", `${2.4 + (i % 4) * 0.55}s`);
+          star.style.setProperty("--delay", `${i * -0.17}s`);
+          stars.appendChild(star);
+        }
+      }
+
+      function drawPoint(point, index) {
+        const unit = Math.min(canvasWidth / 35, canvasHeight / 34);
+        const centerX = canvasWidth / 2;
+        const centerY = canvasHeight * 0.47;
+        const fontSize = Math.max(5.2, Math.min(8.5, canvasWidth / 49));
+        const x = centerX + point.x * unit * point.ring;
+        const y = centerY - point.y * unit * point.ring;
+
+        context.save();
+        context.globalAlpha = 0.68 + point.ring * 0.28;
+        context.fillStyle = index % 8 === 0 ? "#ffe2ed" : "#ff9fc1";
+        context.shadowColor = "rgba(255, 92, 151, 0.9)";
+        context.shadowBlur = 8 + point.ring * 7;
+        context.font = `700 ${fontSize}px Arial, sans-serif`;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText(CONFIG.textoDoCoracao, x, y);
+        context.restore();
+      }
+
+      function drawHeart(amount) {
+        context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        for (let i = 0; i < amount; i += 1) {
+          drawPoint(heartPoints[i], i);
+        }
+      }
+
+      function prepareCanvas() {
+        const bounds = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvasWidth = Math.max(1, bounds.width);
+        canvasHeight = Math.max(1, bounds.height);
+        canvas.width = Math.round(canvasWidth * dpr);
+        canvas.height = Math.round(canvasHeight * dpr);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawHeart(progress);
+      }
+
+      function animate(time) {
+        if (!startTime) startTime = time;
+
+        const elapsed = time - startTime;
+        progress = Math.min(heartPoints.length, Math.floor(elapsed / 5.4));
+        drawHeart(progress);
+
+        if (progress < heartPoints.length) {
+          animationFrame = requestAnimationFrame(animate);
+        }
+      }
+
+      function openHeart() {
+        cancelAnimationFrame(animationFrame);
+        progress = 0;
+        startTime = 0;
+        page.classList.add("is-open");
+        intro.setAttribute("aria-hidden", "true");
+        heartScene.setAttribute("aria-hidden", "false");
+        prepareCanvas();
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      addStars();
+      prepareCanvas();
+      openButton.addEventListener("click", openHeart);
+      window.addEventListener("resize", prepareCanvas);
+    </script>
+  </body>
+</html>
